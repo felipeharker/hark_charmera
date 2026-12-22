@@ -30,6 +30,9 @@ const SKIP = new Set(['.git', 'node_modules', '.next', '.venv', 'third_party', '
 const WEB_FILES = new Set(['.html', '.css', '.svg', '.jpg', '.jpeg', '.png', '.webp', '.ico']);
 // What search engines read, at the root of the site: robots.txt names the sitemap.
 const CRAWLER_FILES = new Set(['robots.txt', 'sitemap.xml']);
+// What Cloudflare reads and does not serve, at the root of the site: the
+// paths a folder's index.html answers at, and any response headers.
+const HOST_FILES = new Set(['_redirects', '_headers']);
 const GENERATED = 'web/src/app/hark.css';
 const problems = [];
 const problem = (where, what) => problems.push(`${where}: ${what}`);
@@ -107,7 +110,7 @@ console.log('\nPublished folder\n');
 
 if (SITE.kind === 'static') {
   const files = walk(dir);
-  const odd = files.filter((f) => !WEB_FILES.has(extname(f).toLowerCase()) && !CRAWLER_FILES.has(relative(dir, f)));
+  const odd = files.filter((f) => !WEB_FILES.has(extname(f).toLowerCase()) && !CRAWLER_FILES.has(relative(dir, f)) && !HOST_FILES.has(relative(dir, f)));
   for (const f of odd) problem(rel(f), `is not a web file, and everything in ${SITE.dir}/ is published`);
   console.log(`  ${SITE.name.padEnd(10)} ${String(files.length).padStart(4)} files, ${odd.length} that should not be published`);
 }

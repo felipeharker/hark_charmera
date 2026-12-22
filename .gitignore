@@ -34,3 +34,5 @@ source/
 fx_text/fx_tables.h
 # PDFs stay out of the repository (hark_web, planning/decisions.md).
 *.pdf
+# Wrangler's local state (wrangler dev)
+.wrangler/

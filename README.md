@@ -101,6 +101,7 @@ hark_charmera/
   README.md            this page
   REPORT.md            reverse-engineering notes: layout, effects, updater, the patch, verification
   AGENTS.md            rules for coding agents (CLAUDE.md points here)
+  wrangler.jsonc       the Cloudflare Worker that publishes site/
   render.yaml          the Render service, recorded
   looks.json           the three color looks
   requirements.txt     Python packages for the build and the tests
@@ -123,6 +124,18 @@ hark_charmera/
 node tools/serve.mjs     # http://localhost:8000/
 node tools/check.mjs     # before a commit
 ```
+
+Cloudflare publishes `site/` as it is, from `main`: the Worker `hark-charmera`,
+static files with no script, set up in [`wrangler.jsonc`](wrangler.jsonc).
+Workers Builds runs `node tools/check.mjs` on every push to `main`, and
+deploys with `npx wrangler deploy` only if the check passes. Every file
+answers at its own path; `site/_redirects`, which Cloudflare reads and does
+not serve, has a folder's `index.html` answer at the folder.
+
+The site is moving from Render. Until charmera.felipeharker.org is pointed at the
+Worker, Render still publishes the same folder and answers at that
+address, as the rest of this section describes; `render.yaml` goes when the
+Render service does.
 
 Render publishes `site/` as it is, from `main`, once the Check workflow
 passes (`render.yaml`, synced as a Blueprint); `charmera.felipeharker.org` is

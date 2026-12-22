@@ -11,9 +11,11 @@ decision log and the roadmap live in
 
 ## Rules
 
-1. **`main` is live.** Render deploys every push to `main`. Work on a branch;
-   push or merge to `main` only when the user asks. Never change Render
-   settings unless asked.
+1. **`main` is live.** Cloudflare builds every push to `main`: it runs
+   `node tools/check.mjs` and deploys only if that passes (`wrangler.jsonc`).
+   Render deploys it too, until its service is removed. Work on a branch;
+   push or merge to `main` only when the user asks. Never change Cloudflare
+   or Render settings unless asked.
 2. **The repository is public.** Every file here can be read by anyone, not
    only what is served. No secrets, no `.env`, no private notes, no personal
    photos.

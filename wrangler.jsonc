@@ -1,0 +1,16 @@
+// The Cloudflare Worker for this site: site/ served as static files, with no
+// Worker script. Workers Builds deploys it from this repository's main
+// branch on every push: it runs `node tools/check.mjs`, and only if that
+// passes `npx wrangler deploy`, which reads this file.
+{
+  "name": "hark-charmera",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    // Every file answers at its own path and nowhere else, as it did on
+    // Render: a page's .html address is not redirected to a shorter one. A
+    // folder's index.html is served at the folder by site/_redirects.
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}
