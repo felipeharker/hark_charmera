@@ -2,8 +2,8 @@
  * This site, and where its links lead. tools/check.mjs and tools/serve.mjs
  * read this file.
  *
- *   SITE       this repository's site: its address, and the folder Render
- *              publishes
+ *   SITE       this repository's site: its address, and the folder
+ *              Cloudflare publishes (wrangler.jsonc)
  *   NAV        the running head and the site links at the foot of every
  *              page: Portfolio, then the pages of this site's section of
  *              the portfolio's running head (Personal), in order;
@@ -37,14 +37,15 @@ export const STANDARDS = 'https://felipeharker.org/standards/';
 export const siteLinkHref = (site) => (site.url === SITE.url ? '/' : site.url);
 
 /**
- * The file a URL path is served from, or null. Like Render: the path as a
- * file, then with .html, then as a folder's index.html.
+ * The file a URL path is served from, or null. Like Cloudflare, as
+ * wrangler.jsonc and site/_redirects set it: the path as a file, then as a
+ * folder's index.html. A page answers only with its .html.
  */
 export function resolveUrl(root, urlPath) {
   const rest = normalize(decodeURIComponent(urlPath || '/'));
   const base = join(root, rest);
   if (!base.startsWith(root)) return null;
-  for (const candidate of [base, `${base}.html`, join(base, 'index.html')]) {
+  for (const candidate of [base, join(base, 'index.html')]) {
     if (existsSync(candidate) && statSync(candidate).isFile()) return candidate;
   }
   return null;

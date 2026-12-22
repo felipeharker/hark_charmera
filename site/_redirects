@@ -1,0 +1,5 @@
+# Read by Cloudflare and not served. wrangler.jsonc has every file answer
+# only at its own path, so these rules serve a folder's index.html at the
+# folder: / here, and any folder with a page of its own.
+/ /index.html 200
+/*/ /:splat/index.html 200

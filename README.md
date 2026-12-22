@@ -101,6 +101,7 @@ hark_charmera/
   README.md            this page
   REPORT.md            reverse-engineering notes: layout, effects, updater, the patch, verification
   AGENTS.md            rules for coding agents (CLAUDE.md points here)
+  wrangler.jsonc       the Cloudflare Worker that publishes site/
   render.yaml          the Render service, recorded
   looks.json           the three color looks
   requirements.txt     Python packages for the build and the tests
@@ -124,9 +125,22 @@ node tools/serve.mjs     # http://localhost:8000/
 node tools/check.mjs     # before a commit
 ```
 
-Render publishes `site/` as it is, from `main`, once the Check workflow
-passes (`render.yaml`, synced as a Blueprint); `charmera.felipeharker.org` is
-a Porkbun CNAME to the service's onrender.com address.
+Cloudflare publishes `site/` as it is, from `main`: the Worker `hark-charmera`,
+static files with no script, set up in [`wrangler.jsonc`](wrangler.jsonc).
+Workers Builds runs `node tools/check.mjs` on every push to `main`, and
+deploys with `npx wrangler deploy` only if the check passes. Every file
+answers at its own path; `site/_redirects`, which Cloudflare reads and does
+not serve, has a folder's `index.html` answer at the folder.
+
+The site's address, charmera.felipeharker.org, is the Worker's custom domain, set in
+[`wrangler.jsonc`](wrangler.jsonc): the deploy attaches it and keeps its DNS record. The Worker's
+workers.dev and preview addresses are off, so the site has one address.
+
+The site was on Render until 2026-12-22. The Render static site `hark-charmera`
+is still there, recorded in [`render.yaml`](render.yaml), and still builds from `main`, but no
+visitor reaches it: the name points at Cloudflare, and the service's
+onrender.com address is off.
+`render.yaml` goes when the service is removed.
 
 Kodak and Charmera are trademarks of their owners; this project is not
 affiliated with them.
