@@ -102,7 +102,6 @@ hark_charmera/
   REPORT.md            reverse-engineering notes: layout, effects, updater, the patch, verification
   AGENTS.md            rules for coding agents (CLAUDE.md points here)
   wrangler.jsonc       the Cloudflare Worker that publishes site/
-  render.yaml          the Render service, recorded
   looks.json           the three color looks
   requirements.txt     Python packages for the build and the tests
   fx_text/             the text stamp: fx_text.c and link.ld (where it goes in memory)
@@ -136,11 +135,8 @@ The site's address, charmera.felipeharker.org, is the Worker's custom domain, se
 [`wrangler.jsonc`](wrangler.jsonc): the deploy attaches it and keeps its DNS record. The Worker's
 workers.dev and preview addresses are off, so the site has one address.
 
-The site was on Render until 2026-12-22. The Render static site `hark-charmera`
-is still there, recorded in [`render.yaml`](render.yaml), and still builds from `main`, but no
-visitor reaches it: the name points at Cloudflare, and the service's
-onrender.com address is off.
-`render.yaml` goes when the service is removed.
+The site was on Render until 2026-12-22. Its Render static site, `hark-charmera`, was
+removed that day, and `render.yaml` with it.
 
 Kodak and Charmera are trademarks of their owners; this project is not
 affiliated with them.

@@ -1,6 +1,6 @@
 # Checks the site against the Hark standard on every push and pull request:
-# tools/check.mjs, the same check as before a commit. Render deploys a push
-# to main only once this passes (Auto-Deploy: After CI Checks Pass).
+# tools/check.mjs, the same check as before a commit. Cloudflare runs the
+# same check in its own build and deploys a push to main only if it passes.
 name: Check
 
 on:
