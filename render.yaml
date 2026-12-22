@@ -4,6 +4,10 @@
 # It is synced as a Render Blueprint (named after this repository): a push
 # that changes it changes the service, and a setting changed in the dashboard
 # and not here is overwritten at the next sync.
+#
+# The site's address, charmera.felipeharker.org, moved to the Cloudflare Worker on
+# 2026-12-22 (wrangler.jsonc). This service still builds from main, but no
+# visitor reaches it. It stays, recorded here, until it is removed.
 services:
   - type: web
     name: hark-charmera
@@ -14,5 +18,7 @@ services:
     renderSubdomainPolicy: disabled        # served only at its custom domain, not onrender.com
     buildCommand: echo "No build step - site/ is published as it is"
     staticPublishPath: site
+    # The name points at Cloudflare now. It stays listed because Render keeps
+    # the onrender.com address off only for a service with a custom domain.
     domains:
-      - charmera.felipeharker.org         # a Porkbun CNAME to its onrender.com address
+      - charmera.felipeharker.org

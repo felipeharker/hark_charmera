@@ -132,14 +132,15 @@ deploys with `npx wrangler deploy` only if the check passes. Every file
 answers at its own path; `site/_redirects`, which Cloudflare reads and does
 not serve, has a folder's `index.html` answer at the folder.
 
-The site is moving from Render. Until charmera.felipeharker.org is pointed at the
-Worker, Render still publishes the same folder and answers at that
-address, as the rest of this section describes; `render.yaml` goes when the
-Render service does.
+The site's address, charmera.felipeharker.org, is the Worker's custom domain, set in
+[`wrangler.jsonc`](wrangler.jsonc): the deploy attaches it and keeps its DNS record. The Worker's
+workers.dev and preview addresses are off, so the site has one address.
 
-Render publishes `site/` as it is, from `main`, once the Check workflow
-passes (`render.yaml`, synced as a Blueprint); `charmera.felipeharker.org` is
-a Porkbun CNAME to the service's onrender.com address.
+The site was on Render until 2026-12-22. The Render static site `hark-charmera`
+is still there, recorded in [`render.yaml`](render.yaml), and still builds from `main`, but no
+visitor reaches it: the name points at Cloudflare, and the service's
+onrender.com address is off.
+`render.yaml` goes when the service is removed.
 
 Kodak and Charmera are trademarks of their owners; this project is not
 affiliated with them.
